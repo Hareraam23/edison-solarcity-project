@@ -36,6 +36,12 @@ a {
   text-decoration: none;
 }
 
+/* NEW: anchored sections land with a little space above them */
+section[id],
+footer[id] {
+  scroll-margin-top: 20px;
+}
+
 /* ---------- NAVBAR ---------- */
 .nav {
   position: absolute;
@@ -78,6 +84,7 @@ a {
 
 .icons {
   display: flex;
+  align-items: center; /* NEW */
   gap: 18px;
 }
 
@@ -90,7 +97,7 @@ a {
   cursor: pointer;
 }
 
-/* NEW: user icon button (opens the login popup) */
+/* icon buttons: help, districts and login */
 .icon-btn {
   background: none;
   border: none;
@@ -98,6 +105,20 @@ a {
   color: inherit;
   cursor: pointer;
   display: flex;
+  align-items: center; /* NEW */
+  justify-content: center; /* NEW */
+  border-radius: 6px; /* NEW */
+  transition: opacity 0.2s; /* NEW */
+}
+
+/* NEW: hover and keyboard focus */
+.icon-btn:hover {
+  opacity: 0.75;
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
 }
 
 /* ---------- HERO ---------- */

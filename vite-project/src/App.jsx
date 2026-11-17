@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import ContactForm from "./components/ContactForm";
-import LoginPage from "./components/LoginPage"; // NEW
+import LoginPage from "./components/LoginPage";
 import DistrictMenu from "./components/DistrictMenu";
+import HelpMenu from "./components/HelpMenu"; // NEW
 
 const links = [
   "Solar Panels",
@@ -13,6 +14,9 @@ const links = [
   "About",
   "Contact",
 ];
+
+// NEW: "Solar Panels" -> "solar-panels"
+const slug = (s) => s.toLowerCase().replace(/\s+/g, "-");
 
 const benefits = [
   {
@@ -177,7 +181,7 @@ const Icon = ({ children }) => (
 export default function App() {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(true);
-  const [showLogin, setShowLogin] = useState(false); // NEW
+  const [showLogin, setShowLogin] = useState(false);
 
   const toggleVideo = () => {
     const v = videoRef.current;
@@ -210,21 +214,19 @@ export default function App() {
         <ul className="menu">
           {links.map((l) => (
             <li key={l}>
-              <a href={`#${l.toLowerCase()}`}>{l}</a>
+              <a href={`#${slug(l)}`}>{l}</a>
             </li>
           ))}
         </ul>
 
         <div className="icons">
-          <Icon>
-            <circle cx="12" cy="12" r="10" />
-            <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.5" />
-          </Icon>
+          {/* NEW: help icon opens the support page */}
+          <HelpMenu />
 
-          {/* NEW: globe icon now opens the 25 Sri Lanka districts */}
+          {/* globe icon opens the 25 Sri Lanka districts */}
           <DistrictMenu />
 
-          {/* NEW: the user icon is now a button that opens the login popup */}
+          {/* user icon opens the login popup */}
           <button
             type="button"
             className="icon-btn"
@@ -510,7 +512,7 @@ export default function App() {
                 .filter((l) => l !== "Contact")
                 .map((l) => (
                   <li key={l}>
-                    <a href={`#${l.toLowerCase()}`}>{l}</a>
+                    <a href={`#${slug(l)}`}>{l}</a>
                   </li>
                 ))}
             </ul>
@@ -523,7 +525,7 @@ export default function App() {
         </div>
       </footer>
 
-      {/* NEW: login popup */}
+      {/* login popup */}
       {showLogin && <LoginPage onClose={() => setShowLogin(false)} />}
     </>
   );
